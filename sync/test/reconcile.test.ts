@@ -94,7 +94,7 @@ interface Entry {
 
 function fakeEmDash() {
 	const entries = new Map<string, Entry>();
-	const terms = new Set<string>(["category:politics"]);
+	const terms = new Set<string>();
 	const calls: string[] = [];
 	let n = 0;
 	const ok = (data: unknown) => Response.json({ success: true, data });
@@ -182,6 +182,7 @@ describe("reconcile", () => {
 		expect(entry.slug).toBe("cow-elected-mayor");
 		expect(entry.data).toMatchObject({ title: "Cow Elected Mayor", excerpt: "Landslide win.", notion_id: PAGE });
 		expect(t.emdash.terms.has("tag:farm-life")).toBe(true);
+		expect(t.emdash.terms.has("category:politics")).toBe(true);
 
 		expect(prop(t.page, "Site").select.name).toBe("Live");
 		expect(prop(t.page, "Live URL").url).toBe("https://feitewen.test/posts/cow-elected-mayor");

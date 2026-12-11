@@ -186,10 +186,12 @@ async function publish(article: ArticleInput, state: SyncState, deps: Deps): Pro
 		notion_id: article.pageId,
 	};
 
-	const taxonomies: Record<string, string[]> = {
-		category: article.category ? [categorySlug(article.category)] : [],
-		tag: [],
-	};
+	const taxonomies: Record<string, string[]> = { category: [], tag: [] };
+	if (article.category) {
+		const termSlug = categorySlug(article.category);
+		await emdash.ensureTerm("category", termSlug, article.category);
+		taxonomies.category!.push(termSlug);
+	}
 	for (const tag of article.tags) {
 		const tagSlug = slugify(tag);
 		if (!tagSlug) continue;
