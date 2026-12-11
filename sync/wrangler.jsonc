@@ -1,0 +1,25 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "feitewen-notion-sync",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-01",
+	"observability": { "enabled": true },
+	"durable_objects": {
+		"bindings": [{ "name": "ARTICLES", "class_name": "ArticleSync" }]
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["ArticleSync"] }],
+	// Talks to the site Worker directly instead of over the public internet.
+	"services": [{ "binding": "EMDASH", "service": "feitewen" }],
+	// Safety run for edits whose webhook went missing.
+	"triggers": { "crons": ["17 * * * *"] },
+	"vars": {
+		"EMDASH_URL": "https://feitewen.co.za",
+		"ARTICLE_PATH": "/posts/",
+		"COLLECTION": "posts",
+		"NOTION_DATABASE_ID": "433aee99-4b09-8109-9969-c8aecb548ccd",
+		"NOTION_DATA_SOURCE_ID": "433aee99-4b09-8138-ab50-000b6b08554a",
+		"LIVE_EDIT_DELAY_SECONDS": "300",
+		"FIRST_PUBLISH_DELAY_SECONDS": "20"
+	}
+	// Secrets (wrangler secret put): NOTION_TOKEN, EMDASH_TOKEN, NOTION_WEBHOOK_TOKEN
+}
