@@ -38,7 +38,7 @@ type FetchFn = typeof fetch;
 export class NotionApi {
 	constructor(
 		private readonly token: string,
-		private readonly fetchFn: FetchFn = fetch,
+		private readonly fetchFn: FetchFn = (input, init) => fetch(input, init),
 	) {}
 
 	private async request<T>(method: string, path: string, body?: unknown): Promise<T> {

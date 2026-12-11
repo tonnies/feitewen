@@ -30,3 +30,20 @@ describe("pageIdFromEvent", () => {
 		expect(pageIdFromEvent({ entity: { id: "d1", type: "database" }, authors: [{ type: "person" }] })).toBeNull();
 	});
 });
+
+describe("NotionApi default fetch", () => {
+	it("calls the global fetch without an illegal this", async () => {
+		const { NotionApi } = await import("../src/notion");
+		const original = globalThis.fetch;
+		globalThis.fetch = function (this: unknown) {
+			// Workers' fetch throws "Illegal invocation" when called as a method of another object.
+			if (this !== undefined && this !== globalThis) throw new TypeError("Illegal invocation");
+			return Promise.resolve(Response.json({ id: "p" }));
+		} as typeof fetch;
+		try {
+			await expect(new NotionApi("t").getPage("p")).resolves.toEqual({ id: "p" });
+		} finally {
+			globalThis.fetch = original;
+		}
+	});
+});
