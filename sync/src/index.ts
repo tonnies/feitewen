@@ -35,7 +35,8 @@ export default {
 
 		// Subscription handshake: Notion sends the token once, unsigned. It is
 		// logged so it can be pasted into Notion and stored as NOTION_WEBHOOK_TOKEN.
-		if (event.verification_token && !signature) {
+		// Notion may send a signature header on this request too, so don't require its absence.
+		if (typeof event.verification_token === "string" && !event.type) {
 			console.log(JSON.stringify({ notionVerificationToken: event.verification_token }));
 			return new Response("ok");
 		}
