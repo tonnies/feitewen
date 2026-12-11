@@ -1,0 +1,631 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "Feite Wen",
+		"description": "Satiriese nuuswerf",
+		"author": "Feite Wen"
+	},
+	"settings": {
+		"title": "Feite Wen",
+		"tagline": "Nuus wat amper waar is"
+	},
+	"collections": [
+		{
+			"slug": "posts",
+			"label": "Artikels",
+			"labelSingular": "Artikel",
+			"urlPattern": "/nuus/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"commentsEnabled": false,
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Opskrif",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Hoofbeeld",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Inhoud",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Lokteks",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Bladsye",
+			"labelSingular": "Bladsy",
+			"urlPattern": "/bladsy/{slug}",
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Titel",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Inhoud",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "Afdelings",
+			"labelSingular": "Afdeling",
+			"hierarchical": true,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"slug": "politiek",
+					"label": "Politiek"
+				},
+				{
+					"slug": "sake",
+					"label": "Sake"
+				},
+				{
+					"slug": "sport",
+					"label": "Sport"
+				},
+				{
+					"slug": "plaaslik",
+					"label": "Plaaslik"
+				},
+				{
+					"slug": "wereld",
+					"label": "Wêreld"
+				},
+				{
+					"slug": "leefstyl",
+					"label": "Leefstyl"
+				}
+			]
+		},
+		{
+			"name": "tag",
+			"label": "Etikette",
+			"labelSingular": "Etiket",
+			"hierarchical": false,
+			"collections": [
+				"posts"
+			],
+			"terms": [
+				{
+					"slug": "munisipaliteit",
+					"label": "Munisipaliteit"
+				},
+				{
+					"slug": "kantoorlewe",
+					"label": "Kantoorlewe"
+				},
+				{
+					"slug": "rugby",
+					"label": "Rugby"
+				},
+				{
+					"slug": "krag",
+					"label": "Krag"
+				},
+				{
+					"slug": "kommissies",
+					"label": "Kommissies"
+				}
+			]
+		}
+	],
+	"bylines": [
+		{
+			"id": "byline-redaksie",
+			"slug": "redaksie",
+			"displayName": "Feite Wen-redaksie"
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Hoofnavigasie",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Tuis",
+					"url": "/"
+				},
+				{
+					"type": "custom",
+					"label": "Nuus",
+					"url": "/nuus"
+				},
+				{
+					"type": "custom",
+					"label": "Politiek",
+					"url": "/category/politiek"
+				},
+				{
+					"type": "custom",
+					"label": "Sake",
+					"url": "/category/sake"
+				},
+				{
+					"type": "custom",
+					"label": "Sport",
+					"url": "/category/sport"
+				},
+				{
+					"type": "custom",
+					"label": "Oor ons",
+					"url": "/bladsy/oor-ons"
+				}
+			]
+		}
+	],
+	"widgetAreas": [
+		{
+			"name": "sidebar",
+			"label": "Kantbalk",
+			"description": "Wys langs artikels",
+			"widgets": [
+				{
+					"type": "component",
+					"componentId": "core:categories",
+					"title": "Afdelings"
+				},
+				{
+					"type": "component",
+					"componentId": "core:recent-posts",
+					"title": "Nuutste",
+					"props": {
+						"count": 5,
+						"showDate": true
+					}
+				}
+			]
+		},
+		{
+			"name": "footer",
+			"label": "Voetskrif",
+			"description": "Wys onderaan elke bladsy",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "Satire",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k1",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Feite Wen is satire. Die berigte op hierdie werf is versin en is nie bedoel om as nuus gelees te word nie.",
+									"_key": "k2"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"sections": [
+		{
+			"slug": "satire-kennisgewing",
+			"title": "Satire-kennisgewing",
+			"description": "Kort kennisgewing dat die inhoud satire is",
+			"keywords": [
+				"satire",
+				"kennisgewing",
+				"vrywaring"
+			],
+			"source": "theme",
+			"content": [
+				{
+					"_type": "block",
+					"style": "normal",
+					"_key": "k3",
+					"children": [
+						{
+							"_type": "span",
+							"text": "Feite Wen is satire. Die berigte op hierdie werf is versin en is nie bedoel om as nuus gelees te word nie.",
+							"_key": "k4"
+						}
+					]
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [
+			{
+				"id": "oor-ons",
+				"slug": "oor-ons",
+				"status": "published",
+				"data": {
+					"title": "Oor ons",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k35",
+							"children": [
+								{
+									"_type": "span",
+									"text": "[VOORBEELDTEKS] Feite Wen is 'n satiriese nuuswerf. Ons berig oor gebeure wat nie gebeur het nie, op 'n manier wat dit klink asof dit kon.",
+									"_key": "k36"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k37",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Feite Wen is satire. Die berigte op hierdie werf is versin en is nie bedoel om as nuus gelees te word nie.",
+									"_key": "k38"
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"posts": [
+			{
+				"id": "post-1",
+				"slug": "kommissie-oor-kommissies",
+				"status": "published",
+				"data": {
+					"title": "[VOORBEELD] Regering stel kommissie aan om ondersoek in te stel na die aanstelling van kommissies",
+					"excerpt": "Die nuwe kommissie sal binne agtien maande verslag doen oor waarom dit agtien maande neem om verslag te doen.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1432821596592-e2c18b78144f?w=1200&h=800&fit=crop",
+							"alt": "Notaboek en pen op 'n lessenaar",
+							"filename": "kommissie.jpg"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k5",
+							"children": [
+								{
+									"_type": "span",
+									"text": "PRETORIA – Die regering het Maandag 'n kommissie van ondersoek aangestel om vas te stel waarom daar soveel kommissies van ondersoek is.",
+									"_key": "k6"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k7",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Volgens 'n woordvoerder is die kommissie se eerste taak om 'n subkomitee saam te stel wat die kommissie se mandaat moet ondersoek.",
+									"_key": "k8"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k9",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Die kommissie se verslag word in 2029 verwag, waarna 'n kommissie aangestel sal word om dit te lees.",
+									"_key": "k10"
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-redaksie"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"politiek"
+					],
+					"tag": [
+						"kommissies"
+					]
+				}
+			},
+			{
+				"id": "post-2",
+				"slug": "vergadering-oor-vergaderings",
+				"status": "published",
+				"data": {
+					"title": "[VOORBEELD] Kantoorspan hou vergadering om die volgende vergadering te beplan",
+					"excerpt": "Die vergadering het twee uur geduur en een besluit opgelewer: nog 'n vergadering.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=800&fit=crop",
+							"alt": "Skootrekenaar en koffie op 'n houttafel",
+							"filename": "vergadering.jpg"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k11",
+							"children": [
+								{
+									"_type": "span",
+									"text": "JOHANNESBURG – 'n Span van twaalf het Dinsdag 'n vergadering gehou om die agenda vir Woensdag se vergadering te bespreek.",
+									"_key": "k12"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k13",
+							"children": [
+								{
+									"_type": "span",
+									"text": "\"Ons het baie bereik,\" het die spanleier gesê. \"Ons weet nou presies wie die notule gaan hou wanneer ons volgende keer oor die notule praat.\"",
+									"_key": "k14"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k15",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Die span sal Donderdag vergader om te bepaal of Woensdag se vergadering nodig was.",
+									"_key": "k16"
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-redaksie"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"sake"
+					],
+					"tag": [
+						"kantoorlewe"
+					]
+				}
+			},
+			{
+				"id": "post-3",
+				"slug": "span-wen-perskonferensie",
+				"status": "published",
+				"data": {
+					"title": "[VOORBEELD] Span verloor wedstryd, maar wen die perskonferensie met 'n groot telling",
+					"excerpt": "Die afrigter se verskonings het die opponente se aanvalspatrone heeltemal oorweldig.",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k17",
+							"children": [
+								{
+									"_type": "span",
+									"text": "BLOEMFONTEIN – Die tuisspan het Saterdag met 40 punte verloor, maar het na die wedstryd die perskonferensie oortuigend oorheers.",
+									"_key": "k18"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k19",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Die afrigter het die wind, die gras, die skeidsregter en 'n verdagte duif as oorsake genoem.",
+									"_key": "k20"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k21",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Ontleders meen die span se verskoningspel is tans die beste in die land.",
+									"_key": "k22"
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-redaksie"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"sport"
+					],
+					"tag": [
+						"rugby"
+					]
+				}
+			},
+			{
+				"id": "post-4",
+				"slug": "kragonderbreking-gesprekke",
+				"status": "published",
+				"data": {
+					"title": "[VOORBEELD] Kragonderbreking lei tot skielike oplewing in gesinsgesprekke",
+					"excerpt": "Navorsers is verbaas om te vind dat gesinslede mekaar se name nog onthou.",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k23",
+							"children": [
+								{
+									"_type": "span",
+									"text": "KAAPSTAD – 'n Vier uur lange kragonderbreking het Woensdagaand gelei tot die eerste gesinsgesprek in 'n Bellville-huishouding sedert 2019.",
+									"_key": "k24"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k25",
+							"children": [
+								{
+									"_type": "span",
+									"text": "\"Ek het nie geweet my seun speel tjello nie,\" het 'n verbaasde vader gesê. Die seun speel nie tjello nie; hy het die vraag verkeerd gehoor.",
+									"_key": "k26"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k27",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Die krag is om 22:00 herstel, waarna die gesin na hul skerms teruggekeer het.",
+									"_key": "k28"
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-redaksie"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"plaaslik"
+					],
+					"tag": [
+						"krag"
+					]
+				}
+			},
+			{
+				"id": "post-5",
+				"slug": "slaggate-erfenisterreine",
+				"status": "published",
+				"data": {
+					"title": "[VOORBEELD] Munisipaliteit verklaar slaggate tot beskermde erfenisterreine",
+					"excerpt": "Inwoners word gevra om die historiese gate met respek te behandel en stadig te ry.",
+					"featured_image": {
+						"$media": {
+							"url": "https://images.unsplash.com/photo-1575026615908-666710ae5e47?w=1200&h=800&fit=crop",
+							"alt": "Gereedskap teen 'n werkswinkelmuur",
+							"filename": "slaggate.jpg"
+						}
+					},
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k29",
+							"children": [
+								{
+									"_type": "span",
+									"text": "POTCHEFSTROOM – Die plaaslike munisipaliteit het aangekondig dat alle slaggate ouer as vyf jaar voortaan as erfenisterreine beskerm word.",
+									"_key": "k30"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k31",
+							"children": [
+								{
+									"_type": "span",
+									"text": "\"Hierdie gate is deel van ons geskiedenis,\" het 'n raadslid gesê. \"Sommige van hulle is ouer as die raad self.\"",
+									"_key": "k32"
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"_key": "k33",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Toere na die grootste gate begin volgende maand. Besoekers word aangeraai om 'n bakkie te gebruik.",
+									"_key": "k34"
+								}
+							]
+						}
+					]
+				},
+				"bylines": [
+					{
+						"byline": "byline-redaksie"
+					}
+				],
+				"taxonomies": {
+					"category": [
+						"plaaslik"
+					],
+					"tag": [
+						"munisipaliteit"
+					]
+				}
+			}
+		]
+	}
+}

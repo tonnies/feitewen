@@ -1,0 +1,50 @@
+# Feite Wen
+
+Afrikaans satirical news site, built on [EmDash](https://docs.emdashcms.com) (Astro) and hosted on Cloudflare Workers with D1 (database) and R2 (media).
+
+Started from the EmDash `blog-cloudflare` template (v1.7) and restyled as a newspaper.
+
+## Local development
+
+```bash
+pnpm install
+echo "EMDASH_SITE_URL=http://localhost:4321" > .dev.vars   # passkeys need the local origin
+pnpm dev
+```
+
+Open http://localhost:4321/_emdash/admin to run the setup wizard. Choose "Include sample content" to load the placeholder articles from `seed/seed.json`.
+
+## Routes
+
+| Page | Route |
+|---|---|
+| Front page | `/` |
+| All articles | `/nuus` |
+| Article | `/nuus/:slug` |
+| Section (category) | `/category/:slug` |
+| Tag | `/tag/:slug` |
+| Static page | `/bladsy/:slug` |
+| Search | `/search` |
+| RSS | `/rss.xml` |
+
+`/category`, `/tag` and `/search` keep their English paths because EmDash's built-in widgets link to them.
+
+## Content model
+
+Defined in `seed/seed.json`. The Notion sync depends on it, so change it with care.
+
+- Collection `posts` (label "Artikels"), URL `/nuus/{slug}`: `title` (string), `excerpt` (text), `content` (portableText, standard blocks only), `featured_image` (image). Supports drafts, revisions, preview, search and SEO. Comments off.
+- Collection `pages` (label "Bladsye"), URL `/bladsy/{slug}`: `title`, `content`.
+- Taxonomies: `category` ("Afdelings": Politiek, Sake, Sport, Plaaslik, Wêreld, Leefstyl) and `tag` ("Etikette").
+- Byline: "Feite Wen-redaksie".
+
+## Deploying
+
+Not deployed yet. `wrangler.jsonc` names the Worker `feitewen`, the D1 database `feitewen` and the R2 bucket `feitewen-media`; Wrangler creates them on first deploy.
+
+1. `pnpm build && pnpm wrangler deploy`
+2. `pnpm wrangler secret put EMDASH_ENCRYPTION_KEY` (generate it with `pnpm emdash secrets generate` and back it up)
+3. Uncomment the `routes` entry for `feitewen.co.za` in `wrangler.jsonc` and deploy again.
+4. Run the setup wizard on https://feitewen.co.za/_emdash/admin. `EMDASH_SITE_URL` is set to the production domain, so passkeys made on the workers.dev address will not work.
+
+See https://docs.emdashcms.com/deployment/cloudflare/.

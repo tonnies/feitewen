@@ -1,0 +1,77 @@
+/*
+  theme.css -- Feite Wen theme. Overrides the tokens in tokens.css.
+  Newspaper look: paper background, black ink, one red accent,
+  serif type and square corners.
+*/
+
+:root {
+	--color-bg: light-dark(#f6f2e9, #12110f);
+	--color-surface: light-dark(#fbf8f2, #1a1916);
+	--color-fill: light-dark(#ece6d8, #24221e);
+	--color-fill-strong: light-dark(#e2dac8, #2e2b26);
+	--color-text: light-dark(#161412, #ece6da);
+	--color-text-secondary: light-dark(#45403a, #b9b2a5);
+	--color-muted: light-dark(#6a635a, #948c7f);
+	--color-border: light-dark(#d9d1c0, #2f2c27);
+	--color-border-subtle: light-dark(#e6dfd0, #24221e);
+	--color-border-strong: light-dark(#161412, #ece6da);
+	--color-brand: light-dark(#a8111a, #ff6b6b);
+	--color-brand-hover: light-dark(#7d0d13, #ff9494);
+	--color-on-brand: light-dark(#ffffff, #12110f);
+
+	--font-heading: var(--font-display), Georgia, serif;
+	--font-weight-heading: 700;
+	--font-weight-display: 900;
+	--tracking-tight: -0.01em;
+	--tracking-snug: 0;
+
+	--radius-sm: 0;
+	--radius: 0;
+	--radius-lg: 0;
+	--radius-xl: 0;
+	--card-padding: 0;
+	--shadow-card: none;
+	--shadow-card-hover: none;
+}
+
+/* Masthead wordmark in the header and footer */
+.site-header .brand .brand__mark,
+.site-footer .brand .brand__mark {
+	display: none;
+}
+
+.site-header .brand .brand__name,
+.site-footer .brand .brand__name {
+	font-family: var(--font-display), Georgia, serif;
+	font-weight: 900;
+	font-size: 1.5rem;
+	letter-spacing: -0.01em;
+}
+
+.site-header.site-header {
+	border-bottom: 3px double var(--color-text);
+}
+
+/* Headlines in the display face */
+h1,
+h2,
+h3 {
+	font-family: var(--font-heading);
+}
+
+.eyebrow {
+	color: var(--color-brand);
+}
+
+/* Satire notice */
+.satire-note {
+	font-family: var(--font-mono);
+	font-size: var(--font-size-label);
+	letter-spacing: var(--tracking-wide);
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+:root {
+	--radius-full: 2px;
+}
