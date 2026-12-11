@@ -30,8 +30,7 @@
 	"vars": {
 		"EMDASH_SITE_URL": "https://feitewen.co.za",
 	},
-	// Attach the custom domain once the workers.dev deploy works:
-	// "routes": [{ "pattern": "feitewen.co.za", "custom_domain": true }],
+	"routes": [{ "pattern": "feitewen.co.za", "custom_domain": true }],
 	// General maintenance cron trigger
 	"triggers": {
 		"crons": ["* * * * *"],

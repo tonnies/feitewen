@@ -39,11 +39,11 @@ Defined in `seed/seed.json`. The Notion sync depends on it, so change it with ca
 
 ## Deploying
 
-Not deployed yet. `wrangler.jsonc` names the Worker `feitewen`, the D1 database `feitewen` and the R2 bucket `feitewen-media`; Wrangler creates them on first deploy.
+Deployed 2026-12-11 to https://feitewen.co.za. `wrangler.jsonc` names the Worker `feitewen`, the D1 database `feitewen` and the R2 bucket `feitewen-media`; Wrangler creates them on first deploy.
 
 1. `pnpm build && pnpm wrangler deploy`
 2. `pnpm wrangler secret put EMDASH_ENCRYPTION_KEY` (generate it with `pnpm emdash secrets generate` and back it up)
-3. Uncomment the `routes` entry for `feitewen.co.za` in `wrangler.jsonc` and deploy again.
+3. The `routes` entry attaches feitewen.co.za as a Worker custom domain (workers.dev is then off).
 4. Run the setup wizard on https://feitewen.co.za/_emdash/admin. `EMDASH_SITE_URL` is set to the production domain, so passkeys made on the workers.dev address will not work.
 
 See https://docs.emdashcms.com/deployment/cloudflare/.
