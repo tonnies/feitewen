@@ -47,6 +47,13 @@
 					"slug": "excerpt",
 					"label": "Lokteks",
 					"type": "text"
+				},
+				{
+					"slug": "notion_id",
+					"label": "Notion-ID (moenie verander nie)",
+					"type": "string",
+					"unique": true,
+					"indexed": true
 				}
 			]
 		},

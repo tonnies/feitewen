@@ -33,7 +33,7 @@ Open http://localhost:4321/_emdash/admin to run the setup wizard. Choose "Includ
 
 Defined in `seed/seed.json`. The Notion sync depends on it, so change it with care.
 
-- Collection `posts` (label "Artikels"), URL `/nuus/{slug}`: `title` (string), `excerpt` (text), `content` (portableText, standard blocks only), `featured_image` (image). Supports drafts, revisions, preview, search and SEO. Comments off.
+- Collection `posts` (label "Artikels"), URL `/nuus/{slug}`: `title` (string), `excerpt` (text), `content` (portableText, standard blocks only), `featured_image` (image), `notion_id` (string, unique, indexed; set by the Notion sync, do not edit by hand). Supports drafts, revisions, preview, search and SEO. Comments off.
 - Collection `pages` (label "Bladsye"), URL `/bladsy/{slug}`: `title`, `content`.
 - Taxonomies: `category` ("Afdelings": Politiek, Sake, Sport, Plaaslik, Wêreld, Leefstyl) and `tag` ("Etikette").
 - Byline: "Feite Wen-redaksie".
