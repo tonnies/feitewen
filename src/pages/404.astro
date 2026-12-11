@@ -2,27 +2,27 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="Bladsy nie gevind nie">
+<Base title="Page not found">
 	<section class="band not-found">
 		<div class="not-found__backdrop" aria-hidden="true"></div>
 		<div class="frame not-found__inner">
-			<p class="eyebrow not-found__code">Fout 404</p>
-			<h1 class="intro__title">Bladsy nie gevind nie</h1>
+			<p class="eyebrow not-found__code">Error 404</p>
+			<h1 class="intro__title">Page not found</h1>
 			<p class="intro__lead">
-				Hierdie bladsy bestaan nie, of dit het geskuif. Soos baie dinge hier.
+				The page you’re looking for doesn’t exist or may have moved.
 			</p>
 			<div class="not-found__actions">
-				<a href="/" class="btn">Terug na tuis</a>
-				<a href="/nuus" class="btn btn--ghost">Blaai deur artikels</a>
+				<a href="/" class="btn">Go home</a>
+				<a href="/posts" class="btn btn--ghost">Browse posts</a>
 			</div>
 			<form
 				method="get"
 				action="/search"
 				role="search"
-				aria-label="Artikels"
+				aria-label="Posts"
 				class="not-found__search"
 			>
-				<label for="not-found-query" class="sr-only">Soek artikels</label>
+				<label for="not-found-query" class="sr-only">Search posts</label>
 				<svg
 					class="not-found__search-icon"
 					viewBox="0 0 24 24"
@@ -40,12 +40,12 @@ import Base from "../layouts/Base.astro";
 					class="not-found__search-input"
 					type="search"
 					name="q"
-					placeholder="Of soek artikels"
+					placeholder="Or search posts"
 				/>
 				<button
 					type="submit"
 					class="btn not-found__search-submit"
-					aria-label="Soek"
+					aria-label="Search"
 				>
 					<svg
 						viewBox="0 0 24 24"

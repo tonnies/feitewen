@@ -8,7 +8,7 @@ import Base from "../layouts/Base.astro";
 import PostCard from "../components/PostCard.astro";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
-const today = new Intl.DateTimeFormat("af-ZA", {
+const today = new Intl.DateTimeFormat("en-ZA", {
 	weekday: "long",
 	day: "numeric",
 	month: "long",
@@ -74,7 +74,7 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 		<div class="frame masthead__inner">
 			<p class="masthead__dateline">
 				<span>{today}</span>
-				<span class="satire-note">Satire · Niks hier is waar nie</span>
+				<span class="satire-note">Satire · None of this is true</span>
 			</p>
 			<h1 class="masthead__title">{siteTitle}</h1>
 			{siteTagline && <p class="masthead__tagline">{siteTagline}</p>}
@@ -88,11 +88,11 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 					<div class="empty-state">
 						<h2 class="empty-state__title">No posts yet</h2>
 						<p class="empty-state__text">
-							Skep jou eerste artikel in die adminpaneel.
+							Create your first article in the admin panel.
 						</p>
 						<div class="empty-state__actions">
 							<a href="/_emdash/admin/content/posts/new" class="btn">
-								Skep 'n artikel
+								Create an article
 							</a>
 						</div>
 					</div>
@@ -119,11 +119,11 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 						<div class="frame">
 							<div class="section-head">
 								<h2 id="latest-posts" class="section-head__title">
-									Nuutste berigte
+									Latest news
 								</h2>
 								{hasMorePosts && (
-									<a href="/nuus" class="arrow-link">
-										Alles<span class="sr-only"> artikels</span>
+									<a href="/posts" class="arrow-link">
+										View all<span class="sr-only"> articles</span>
 										<svg
 											viewBox="0 0 24 24"
 											fill="none"

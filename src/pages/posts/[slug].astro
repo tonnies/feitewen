@@ -126,7 +126,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		<header class="intro post-header">
 			<div class="frame">
 				<div class="post-header__inner">
-					<a href="/nuus" class="arrow-link back-link">
+					<a href="/posts" class="arrow-link back-link">
 						<svg
 							viewBox="0 0 24 24"
 							fill="none"
@@ -139,11 +139,11 @@ const hasHeadings = (post.data.content ?? []).some(
 							<path d="M19 12H5"></path>
 							<path d="m12 19-7-7 7-7"></path>
 						</svg>
-						Alle artikels
+						All posts
 					</a>
 					{
 						tags.length > 0 && (
-							<ul class="chips post-header__tags" aria-label="Etikette">
+							<ul class="chips post-header__tags" aria-label="Tags">
 								{tags.map((t) => (
 									<li>
 										<a href={`/tag/${t.slug}`} class="chip">
@@ -174,7 +174,7 @@ const hasHeadings = (post.data.content ?? []).some(
 									</time>
 								)
 							}
-							<span>{readingTime} min. lees</span>
+							<span>{readingTime} min read</span>
 						</p>
 					</div>
 				</div>
@@ -205,7 +205,7 @@ const hasHeadings = (post.data.content ?? []).some(
 							bylines.length > 0 && (
 								<div class="post-fact">
 									<dt class="eyebrow">
-										{bylines.length === 1 ? "Skrywer" : "Skrywers"}
+										{bylines.length === 1 ? "Author" : "Authors"}
 									</dt>
 									<dd>
 										<Byline bylines={bylines} layout="list" />
@@ -216,7 +216,7 @@ const hasHeadings = (post.data.content ?? []).some(
 						{
 							publishedAt && (
 								<div class="post-fact">
-									<dt class="eyebrow">Gepubliseer</dt>
+									<dt class="eyebrow">Published</dt>
 									<dd>
 										<time datetime={publishedAt.toISOString()}>
 											{publishDate}
@@ -226,7 +226,7 @@ const hasHeadings = (post.data.content ?? []).some(
 							)
 						}
 						<div class="post-fact">
-							<dt class="eyebrow">Leestyd</dt>
+							<dt class="eyebrow">Reading time</dt>
 							<dd>{readingTime} min</dd>
 						</div>
 					</dl>
@@ -238,7 +238,7 @@ const hasHeadings = (post.data.content ?? []).some(
 					</div>
 
 					<section class="post-comments" aria-labelledby="comments-title">
-						<h2 id="comments-title" class="eyebrow">Bespreking</h2>
+						<h2 id="comments-title" class="eyebrow">Discussion</h2>
 						<Comments collection="posts" contentId={post.data.id} threaded />
 						<CommentForm collection="posts" contentId={post.data.id} />
 					</section>
@@ -251,12 +251,12 @@ const hasHeadings = (post.data.content ?? []).some(
 						hidden={!hasHeadings}
 						data-toc
 					>
-						<h2 id="toc-title" class="eyebrow">Op hierdie bladsy</h2>
+						<h2 id="toc-title" class="eyebrow">On this page</h2>
 						<ol class="toc__list" data-toc-list></ol>
 					</nav>
 
 					<aside class="post-widgets" aria-labelledby="widgets-title">
-						<h2 id="widgets-title" class="sr-only">Meer van Feite Wen</h2>
+						<h2 id="widgets-title" class="sr-only">More from Feite Wen</h2>
 						<WidgetArea name="sidebar" />
 					</aside>
 				</div>
@@ -270,10 +270,10 @@ const hasHeadings = (post.data.content ?? []).some(
 				<div class="frame related">
 					<div class="section-head">
 						<h2 id="continue-reading" class="section-head__title">
-							Lees verder
+							Continue reading
 						</h2>
-						<a href="/nuus" class="arrow-link">
-							Alle artikels
+						<a href="/posts" class="arrow-link">
+							All posts
 							<svg
 								viewBox="0 0 24 24"
 								fill="none"
@@ -978,7 +978,7 @@ const hasHeadings = (post.data.content ?? []).some(
 		font-variant-numeric: tabular-nums;
 	}
 
-	/* Lees verder */
+	/* Continue reading */
 	.related {
 		container-type: inline-size;
 	}

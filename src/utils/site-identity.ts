@@ -13,7 +13,7 @@ export interface BlogSiteIdentitySettings {
 }
 
 const DEFAULT_SITE_TITLE = "Feite Wen";
-const DEFAULT_SITE_TAGLINE = "Nuus wat amper waar is";
+const DEFAULT_SITE_TAGLINE = "News that is almost true";
 
 export function resolveBlogSiteIdentity(settings?: BlogSiteIdentitySettings) {
 	return {

@@ -18,8 +18,8 @@ export const GET: APIRoute = async ({ site, url }) => {
 			if (!post.data.publishedAt) return null;
 			const pubDate = post.data.publishedAt.toUTCString();
 
-			const postUrl = new URL(`/nuus/${post.id}`, siteUrl).href;
-			const title = escapeXml(post.data.title || "Sonder titel");
+			const postUrl = new URL(`/posts/${post.id}`, siteUrl).href;
+			const title = escapeXml(post.data.title || "Untitled");
 			const description = escapeXml(post.data.excerpt || "");
 
 			return `    <item>

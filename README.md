@@ -1,6 +1,6 @@
 # Feite Wen
 
-Afrikaans satirical news site, built on [EmDash](https://docs.emdashcms.com) (Astro) and hosted on Cloudflare Workers with D1 (database) and R2 (media).
+Satirical news site (in English for now; the name stays Afrikaans), built on [EmDash](https://docs.emdashcms.com) (Astro) and hosted on Cloudflare Workers with D1 (database) and R2 (media).
 
 Started from the EmDash `blog-cloudflare` template (v1.7) and restyled as a newspaper.
 
@@ -19,24 +19,23 @@ Open http://localhost:4321/_emdash/admin to run the setup wizard. Choose "Includ
 | Page | Route |
 |---|---|
 | Front page | `/` |
-| All articles | `/nuus` |
-| Article | `/nuus/:slug` |
+| All articles | `/posts` |
+| Article | `/posts/:slug` |
 | Section (category) | `/category/:slug` |
 | Tag | `/tag/:slug` |
-| Static page | `/bladsy/:slug` |
+| Static page | `/pages/:slug` |
 | Search | `/search` |
 | RSS | `/rss.xml` |
-
-`/category`, `/tag` and `/search` keep their English paths because EmDash's built-in widgets link to them.
 
 ## Content model
 
 Defined in `seed/seed.json`. The Notion sync depends on it, so change it with care.
 
-- Collection `posts` (label "Artikels"), URL `/nuus/{slug}`: `title` (string), `excerpt` (text), `content` (portableText, standard blocks only), `featured_image` (image), `notion_id` (string, unique, indexed; set by the Notion sync, do not edit by hand). Supports drafts, revisions, preview, search and SEO. Comments off.
-- Collection `pages` (label "Bladsye"), URL `/bladsy/{slug}`: `title`, `content`.
-- Taxonomies: `category` ("Afdelings": Politiek, Sake, Sport, Plaaslik, Wêreld, Leefstyl) and `tag` ("Etikette").
-- Byline: "Feite Wen-redaksie".
+- Collection `posts` (label "Articles"), URL `/posts/{slug}`: `title` (string), `excerpt` (text), `content` (portableText, standard blocks only), `featured_image` (image), `notion_id` (string, unique, indexed; set by the Notion sync, do not edit by hand). Supports drafts, revisions, preview, search and SEO. Comments off.
+- Collection `pages` (label "Pages"), URL `/pages/{slug}`: `title`, `content`.
+- Taxonomies: `category` ("Sections", slugs politics, business, sport, local, world, lifestyle) and `tag` ("Tags", free-form).
+- Byline: "Feite Wen Newsroom".
+- SEO title and description use EmDash's built-in per-entry SEO panel (REST: `seo.title`, `seo.description`).
 
 ## Deploying
 

@@ -35,12 +35,12 @@ function escapeHtml(text: string) {
 // title. When it is the whole title, show its highlights in the heading
 // instead of repeating the title underneath.
 const rows = results.map((result) => {
-	const title = result.title ?? "Sonder titel";
+	const title = result.title ?? "Untitled";
 	const snippetIsTitle =
 		result.snippet?.replaceAll("<mark>", "").replaceAll("</mark>", "") ===
 		escapeHtml(title);
 	return {
-		path: `/nuus/${result.slug ?? result.id}`,
+		path: `/posts/${result.slug ?? result.id}`,
 		title,
 		titleHtml: snippetIsTitle ? result.snippet : undefined,
 		snippet: snippetIsTitle ? undefined : result.snippet,
@@ -48,26 +48,26 @@ const rows = results.map((result) => {
 });
 
 const countLabel = nextCursor
-	? `Top ${rows.length} resultate`
-	: `${rows.length} ${rows.length === 1 ? "resultaat" : "resultate"}`;
+	? `Top ${rows.length} results`
+	: `${rows.length} ${rows.length === 1 ? "result" : "results"}`;
 ---
 
 <Base
-	title={query ? `Soek: ${query}` : "Soek"}
-	description="Soek artikels op Feite Wen"
+	title={query ? `Search: ${query}` : "Search"}
+	description="Search articles"
 >
 	<header class="band intro">
 		<div class="frame">
-			<p class="eyebrow">Soek</p>
-			<h1 class="intro__title">Waarna soek jy?</h1>
+			<p class="eyebrow">Search</p>
+			<h1 class="intro__title">What are you looking for?</h1>
 			<form
 				method="get"
 				action="/search"
 				role="search"
-				aria-label="Artikels"
+				aria-label="Posts"
 				class="search-form"
 			>
-				<label for="search-query" class="sr-only">Soek artikels</label>
+				<label for="search-query" class="sr-only">Search posts</label>
 				<div class="search-field">
 					<svg
 						class="search-field__icon"
@@ -87,17 +87,17 @@ const countLabel = nextCursor
 						type="search"
 						name="q"
 						value={query}
-						placeholder="Soek artikels"
+						placeholder="Search posts"
 						autofocus={!query}
 					/>
-					<button type="submit" class="btn search-field__submit">Soek</button>
+					<button type="submit" class="btn search-field__submit">Search</button>
 				</div>
 			</form>
 			{
 				!query && (
 					<p class="search-hint">
-						Soek in opskrifte en volledige teks. Weet nie waar om te begin nie?{" "}
-						<a href="/nuus">Blaai deur alle artikels</a>.
+						Searches post titles and full text. Not sure where to start?{" "}
+						<a href="/posts">Browse all posts</a>.
 					</p>
 				)
 			}
@@ -110,8 +110,8 @@ const countLabel = nextCursor
 				<div class="frame">
 					{searchUnavailable ? (
 						<div class="empty-state">
-							<h2 class="empty-state__title">Soek werk nie nou nie</h2>
-							<p class="empty-state__text">Probeer later weer.</p>
+							<h2 class="empty-state__title">Search isn't available right now</h2>
+							<p class="empty-state__text">Please try again later.</p>
 						</div>
 					) : rows.length > 0 ? (
 						<>
@@ -119,8 +119,8 @@ const countLabel = nextCursor
 								<p class="search-summary">
 									<strong>{countLabel}</strong> for “{query}”
 								</p>
-								<a href="/nuus" class="arrow-link">
-									Alle artikels
+								<a href="/posts" class="arrow-link">
+									All posts
 									<svg
 										viewBox="0 0 24 24"
 										fill="none"
@@ -176,12 +176,12 @@ const countLabel = nextCursor
 						<div class="empty-state">
 							<h2 class="empty-state__title">No results for “{query}”</h2>
 							<p class="empty-state__text">
-								Kyk na die spelling, probeer minder of ander woorde, of blaai deur
-								al die artikels.
+								Check the spelling, try fewer or different words, or browse
+								every post instead.
 							</p>
 							<div class="empty-state__actions">
-								<a href="/nuus" class="btn btn--ghost">
-									Blaai deur alle artikels
+								<a href="/posts" class="btn btn--ghost">
+									Browse all posts
 								</a>
 							</div>
 						</div>

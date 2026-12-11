@@ -50,18 +50,18 @@ const filteredPosts = posts.map((post) => ({
 }));
 ---
 
-<Base title={`${term.label} posts`} description={`Alle artikels in ${term.label}`}>
+<Base title={`${term.label} posts`} description={`All posts in ${term.label}`}>
 	<header class="band intro">
 		<div class="frame archive-intro">
 			<div class="archive-intro__text">
-				<p class="eyebrow">Afdeling</p>
+				<p class="eyebrow">Category</p>
 				<h1 class="intro__title">{term.label}</h1>
 				<p class="intro__lead">
-					{term.description || `Artikels in ${term.label}, nuutste eerste.`}
+					{term.description || `Posts filed under ${term.label}, newest first.`}
 				</p>
 			</div>
-			<a href="/nuus" class="arrow-link">
-				Alle artikels
+			<a href="/posts" class="arrow-link">
+				All posts
 				<svg
 					viewBox="0 0 24 24"
 					fill="none"
@@ -100,19 +100,19 @@ const filteredPosts = posts.map((post) => ({
 				) : (
 					<div class="empty-state">
 						<h2 class="empty-state__title">
-							{cursor ? "Geen artikels meer nie" : "Nog niks hier nie"}
+							{cursor ? "No more posts" : "Nothing here yet"}
 						</h2>
 						<p class="empty-state__text">
 							{cursor
-								? "Hierdie bladsy is ná die laaste artikel."
-								: `Daar is nog geen artikels in ${term.label} nie.`}
+								? "This page is past the last post."
+								: `No posts have been filed under ${term.label} so far.`}
 						</p>
 						<div class="empty-state__actions">
 							<a
-								href={cursor ? `/category/${term.slug}` : "/nuus"}
+								href={cursor ? `/category/${term.slug}` : "/posts"}
 								class="btn btn--ghost"
 							>
-								{cursor ? "Terug na die eerste bladsy" : "Blaai deur alle artikels"}
+								{cursor ? "Back to the first page" : "Browse all posts"}
 							</a>
 						</div>
 					</div>

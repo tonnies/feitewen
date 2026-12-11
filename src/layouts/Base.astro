@@ -102,7 +102,7 @@ function navCurrent(url: string): "page" | "true" | undefined {
 	return undefined;
 }
 
-const lang = getSiteLocale() ?? "af";
+const lang = getSiteLocale() ?? "en";
 const monogram = [...siteTitle.trim()][0]?.toUpperCase() ?? "";
 const year = new Date().getFullYear();
 ---
@@ -120,7 +120,7 @@ const year = new Date().getFullYear();
 		<link
 			rel="alternate"
 			type="application/rss+xml"
-			title={`${siteTitle} RSS-voer`}
+			title={`${siteTitle} RSS Feed`}
 			href="/rss.xml"
 		/>
 		<script is:inline>
@@ -139,7 +139,7 @@ const year = new Date().getFullYear();
 	</head>
 	<body>
 		<EmDashBodyStart page={pageCtx} />
-		<a href="#main" class="skip-link">Gaan na inhoud</a>
+		<a href="#main" class="skip-link">Skip to content</a>
 		<header class="site-header">
 			<div class="frame site-header__inner">
 				<a href="/" class="brand">
@@ -164,7 +164,7 @@ const year = new Date().getFullYear();
 				</a>
 				{
 					menuItems.length > 0 && (
-						<nav class="site-nav" aria-label="Hoof">
+						<nav class="site-nav" aria-label="Main">
 							<ul>
 								{menuItems.map((item) => (
 									<li>
@@ -187,7 +187,7 @@ const year = new Date().getFullYear();
 					)
 				}
 				<div class="site-header__actions">
-					<div class="site-search" role="search" aria-label="Werf">
+					<div class="site-search" role="search" aria-label="Site">
 						<svg
 							class="site-search__icon"
 							viewBox="0 0 24 24"
@@ -201,7 +201,7 @@ const year = new Date().getFullYear();
 							></path></svg
 						>
 						<LiveSearch
-							placeholder="Soek"
+							placeholder="Search"
 							class="site-search__field"
 							inputClass="site-search-input"
 							resultsClass="site-search-results"
@@ -215,7 +215,7 @@ const year = new Date().getFullYear();
 					<a
 						href="/search"
 						class="icon-btn site-search-link"
-						aria-label="Soek"
+						aria-label="Search"
 					>
 						<svg
 							viewBox="0 0 24 24"
@@ -287,7 +287,7 @@ const year = new Date().getFullYear();
 					menuItems.length > 0 && (
 						<nav class="site-footer__col" aria-labelledby="footer-navigate">
 							<h2 id="footer-navigate" class="eyebrow">
-								Navigeer
+								Navigate
 							</h2>
 							<ul class="site-footer__links">
 								{menuItems.map((item) => (
@@ -310,7 +310,7 @@ const year = new Date().getFullYear();
 					)
 				}
 				<div class="site-footer__col">
-					<h2 class="eyebrow">Volg ons</h2>
+					<h2 class="eyebrow">Connect</h2>
 					<ul class="site-footer__links">
 						<li>
 							<a href="/rss.xml">
@@ -328,7 +328,7 @@ const year = new Date().getFullYear();
 										cy="19"
 										r="1"></circle></svg
 								>
-								RSS-voer
+								RSS feed
 							</a>
 						</li>
 					</ul>
@@ -340,15 +340,15 @@ const year = new Date().getFullYear();
 			<div class="band site-footer__bottom">
 				<div class="frame site-footer__bottom-inner">
 					<p class="site-footer__meta">
-						{`© ${year} ${siteTitle}. Satire, nie nuus nie.`} Aangedryf deur{" "}
+						{`© ${year} ${siteTitle}. Satire, not news.`} Powered by{" "}
 						<a href="https://emdashcms.com">EmDash</a>
 					</p>
-					<div class="theme-switcher" role="group" aria-label="Kleurtema">
+					<div class="theme-switcher" role="group" aria-label="Color theme">
 						<button
 							type="button"
 							class="theme-btn"
 							data-theme="light"
-							aria-label="Lig"
+							aria-label="Light"
 						>
 							<svg
 								viewBox="0 0 24 24"
@@ -367,7 +367,7 @@ const year = new Date().getFullYear();
 							type="button"
 							class="theme-btn"
 							data-theme="dark"
-							aria-label="Donker"
+							aria-label="Dark"
 						>
 							<svg
 								viewBox="0 0 24 24"
@@ -386,7 +386,7 @@ const year = new Date().getFullYear();
 							type="button"
 							class="theme-btn"
 							data-theme="system"
-							aria-label="Stelsel"
+							aria-label="System"
 						>
 							<svg
 								viewBox="0 0 24 24"

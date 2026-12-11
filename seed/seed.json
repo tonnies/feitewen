@@ -3,19 +3,19 @@
 	"version": "1",
 	"meta": {
 		"name": "Feite Wen",
-		"description": "Satiriese nuuswerf",
+		"description": "Satirical news site",
 		"author": "Feite Wen"
 	},
 	"settings": {
 		"title": "Feite Wen",
-		"tagline": "Nuus wat amper waar is"
+		"tagline": "News that is almost true"
 	},
 	"collections": [
 		{
 			"slug": "posts",
-			"label": "Artikels",
-			"labelSingular": "Artikel",
-			"urlPattern": "/nuus/{slug}",
+			"label": "Articles",
+			"labelSingular": "Article",
+			"urlPattern": "/posts/{slug}",
 			"supports": [
 				"drafts",
 				"revisions",
@@ -27,30 +27,30 @@
 			"fields": [
 				{
 					"slug": "title",
-					"label": "Opskrif",
+					"label": "Headline",
 					"type": "string",
 					"required": true,
 					"searchable": true
 				},
 				{
 					"slug": "featured_image",
-					"label": "Hoofbeeld",
+					"label": "Featured image",
 					"type": "image"
 				},
 				{
 					"slug": "content",
-					"label": "Inhoud",
+					"label": "Content",
 					"type": "portableText",
 					"searchable": true
 				},
 				{
 					"slug": "excerpt",
-					"label": "Lokteks",
+					"label": "Excerpt",
 					"type": "text"
 				},
 				{
 					"slug": "notion_id",
-					"label": "Notion-ID (moenie verander nie)",
+					"label": "Notion ID (do not edit)",
 					"type": "string",
 					"unique": true,
 					"indexed": true
@@ -59,9 +59,9 @@
 		},
 		{
 			"slug": "pages",
-			"label": "Bladsye",
-			"labelSingular": "Bladsy",
-			"urlPattern": "/bladsy/{slug}",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"urlPattern": "/pages/{slug}",
 			"supports": [
 				"drafts",
 				"revisions",
@@ -72,14 +72,14 @@
 			"fields": [
 				{
 					"slug": "title",
-					"label": "Titel",
+					"label": "Title",
 					"type": "string",
 					"required": true,
 					"searchable": true
 				},
 				{
 					"slug": "content",
-					"label": "Inhoud",
+					"label": "Content",
 					"type": "portableText",
 					"searchable": true
 				}
@@ -89,102 +89,102 @@
 	"taxonomies": [
 		{
 			"name": "category",
-			"label": "Afdelings",
-			"labelSingular": "Afdeling",
+			"label": "Sections",
+			"labelSingular": "Section",
 			"hierarchical": true,
 			"collections": [
 				"posts"
 			],
 			"terms": [
 				{
-					"slug": "politiek",
-					"label": "Politiek"
+					"slug": "politics",
+					"label": "Politics"
 				},
 				{
-					"slug": "sake",
-					"label": "Sake"
+					"slug": "business",
+					"label": "Business"
 				},
 				{
 					"slug": "sport",
 					"label": "Sport"
 				},
 				{
-					"slug": "plaaslik",
-					"label": "Plaaslik"
+					"slug": "local",
+					"label": "Local"
 				},
 				{
-					"slug": "wereld",
-					"label": "Wêreld"
+					"slug": "world",
+					"label": "World"
 				},
 				{
-					"slug": "leefstyl",
-					"label": "Leefstyl"
+					"slug": "lifestyle",
+					"label": "Lifestyle"
 				}
 			]
 		},
 		{
 			"name": "tag",
-			"label": "Etikette",
-			"labelSingular": "Etiket",
+			"label": "Tags",
+			"labelSingular": "Tag",
 			"hierarchical": false,
 			"collections": [
 				"posts"
 			],
 			"terms": [
 				{
-					"slug": "munisipaliteit",
-					"label": "Munisipaliteit"
+					"slug": "municipality",
+					"label": "Municipality"
 				},
 				{
-					"slug": "kantoorlewe",
-					"label": "Kantoorlewe"
+					"slug": "office-life",
+					"label": "Office life"
 				},
 				{
 					"slug": "rugby",
 					"label": "Rugby"
 				},
 				{
-					"slug": "krag",
-					"label": "Krag"
+					"slug": "electricity",
+					"label": "Electricity"
 				},
 				{
-					"slug": "kommissies",
-					"label": "Kommissies"
+					"slug": "commissions",
+					"label": "Commissions"
 				}
 			]
 		}
 	],
 	"bylines": [
 		{
-			"id": "byline-redaksie",
-			"slug": "redaksie",
-			"displayName": "Feite Wen-redaksie"
+			"id": "byline-newsroom",
+			"slug": "newsroom",
+			"displayName": "Feite Wen Newsroom"
 		}
 	],
 	"menus": [
 		{
 			"name": "primary",
-			"label": "Hoofnavigasie",
+			"label": "Primary Navigation",
 			"items": [
 				{
 					"type": "custom",
-					"label": "Tuis",
+					"label": "Home",
 					"url": "/"
 				},
 				{
 					"type": "custom",
-					"label": "Nuus",
-					"url": "/nuus"
+					"label": "News",
+					"url": "/posts"
 				},
 				{
 					"type": "custom",
-					"label": "Politiek",
-					"url": "/category/politiek"
+					"label": "Politics",
+					"url": "/category/politics"
 				},
 				{
 					"type": "custom",
-					"label": "Sake",
-					"url": "/category/sake"
+					"label": "Business",
+					"url": "/category/business"
 				},
 				{
 					"type": "custom",
@@ -193,8 +193,8 @@
 				},
 				{
 					"type": "custom",
-					"label": "Oor ons",
-					"url": "/bladsy/oor-ons"
+					"label": "About",
+					"url": "/pages/about"
 				}
 			]
 		}
@@ -202,18 +202,18 @@
 	"widgetAreas": [
 		{
 			"name": "sidebar",
-			"label": "Kantbalk",
-			"description": "Wys langs artikels",
+			"label": "Sidebar",
+			"description": "Shown next to articles",
 			"widgets": [
 				{
 					"type": "component",
 					"componentId": "core:categories",
-					"title": "Afdelings"
+					"title": "Sections"
 				},
 				{
 					"type": "component",
 					"componentId": "core:recent-posts",
-					"title": "Nuutste",
+					"title": "Latest",
 					"props": {
 						"count": 5,
 						"showDate": true
@@ -223,8 +223,8 @@
 		},
 		{
 			"name": "footer",
-			"label": "Voetskrif",
-			"description": "Wys onderaan elke bladsy",
+			"label": "Footer",
+			"description": "Shown at the bottom of every page",
 			"widgets": [
 				{
 					"type": "content",
@@ -237,7 +237,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Feite Wen is satire. Die berigte op hierdie werf is versin en is nie bedoel om as nuus gelees te word nie.",
+									"text": "Feite Wen is satire. The stories on this site are made up and are not meant to be read as news.",
 									"_key": "k2"
 								}
 							]
@@ -249,13 +249,13 @@
 	],
 	"sections": [
 		{
-			"slug": "satire-kennisgewing",
-			"title": "Satire-kennisgewing",
-			"description": "Kort kennisgewing dat die inhoud satire is",
+			"slug": "satire-notice",
+			"title": "Satire notice",
+			"description": "Short notice that the content is satire",
 			"keywords": [
 				"satire",
-				"kennisgewing",
-				"vrywaring"
+				"notice",
+				"disclaimer"
 			],
 			"source": "theme",
 			"content": [
@@ -266,7 +266,7 @@
 					"children": [
 						{
 							"_type": "span",
-							"text": "Feite Wen is satire. Die berigte op hierdie werf is versin en is nie bedoel om as nuus gelees te word nie.",
+							"text": "Feite Wen is satire. The stories on this site are made up and are not meant to be read as news.",
 							"_key": "k4"
 						}
 					]
@@ -277,11 +277,11 @@
 	"content": {
 		"pages": [
 			{
-				"id": "oor-ons",
-				"slug": "oor-ons",
+				"id": "about",
+				"slug": "about",
 				"status": "published",
 				"data": {
-					"title": "Oor ons",
+					"title": "About",
 					"content": [
 						{
 							"_type": "block",
@@ -290,7 +290,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "[VOORBEELDTEKS] Feite Wen is 'n satiriese nuuswerf. Ons berig oor gebeure wat nie gebeur het nie, op 'n manier wat dit klink asof dit kon.",
+									"text": "[PLACEHOLDER TEXT] Feite Wen is a satirical news site. We report on events that did not happen, in a way that sounds as if they could have.",
 									"_key": "k36"
 								}
 							]
@@ -302,7 +302,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Feite Wen is satire. Die berigte op hierdie werf is versin en is nie bedoel om as nuus gelees te word nie.",
+									"text": "Feite Wen is satire. The stories on this site are made up and are not meant to be read as news.",
 									"_key": "k38"
 								}
 							]
@@ -314,16 +314,16 @@
 		"posts": [
 			{
 				"id": "post-1",
-				"slug": "kommissie-oor-kommissies",
+				"slug": "commission-on-commissions",
 				"status": "published",
 				"data": {
-					"title": "[VOORBEELD] Regering stel kommissie aan om ondersoek in te stel na die aanstelling van kommissies",
-					"excerpt": "Die nuwe kommissie sal binne agtien maande verslag doen oor waarom dit agtien maande neem om verslag te doen.",
+					"title": "[PLACEHOLDER] Government appoints commission to investigate the appointment of commissions",
+					"excerpt": "The new commission will report within eighteen months on why it takes eighteen months to report.",
 					"featured_image": {
 						"$media": {
 							"url": "https://images.unsplash.com/photo-1432821596592-e2c18b78144f?w=1200&h=800&fit=crop",
-							"alt": "Notaboek en pen op 'n lessenaar",
-							"filename": "kommissie.jpg"
+							"alt": "Notebook and pen on a desk",
+							"filename": "commission.jpg"
 						}
 					},
 					"content": [
@@ -334,7 +334,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "PRETORIA – Die regering het Maandag 'n kommissie van ondersoek aangestel om vas te stel waarom daar soveel kommissies van ondersoek is.",
+									"text": "PRETORIA – The government on Monday appointed a commission of inquiry to establish why there are so many commissions of inquiry.",
 									"_key": "k6"
 								}
 							]
@@ -346,7 +346,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Volgens 'n woordvoerder is die kommissie se eerste taak om 'n subkomitee saam te stel wat die kommissie se mandaat moet ondersoek.",
+									"text": "According to a spokesperson, the commission's first task is to form a subcommittee to investigate the commission's mandate.",
 									"_key": "k8"
 								}
 							]
@@ -358,7 +358,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Die kommissie se verslag word in 2029 verwag, waarna 'n kommissie aangestel sal word om dit te lees.",
+									"text": "Its report is expected in 2029, after which a commission will be appointed to read it.",
 									"_key": "k10"
 								}
 							]
@@ -367,30 +367,30 @@
 				},
 				"bylines": [
 					{
-						"byline": "byline-redaksie"
+						"byline": "byline-newsroom"
 					}
 				],
 				"taxonomies": {
 					"category": [
-						"politiek"
+						"politics"
 					],
 					"tag": [
-						"kommissies"
+						"commissions"
 					]
 				}
 			},
 			{
 				"id": "post-2",
-				"slug": "vergadering-oor-vergaderings",
+				"slug": "meeting-about-meetings",
 				"status": "published",
 				"data": {
-					"title": "[VOORBEELD] Kantoorspan hou vergadering om die volgende vergadering te beplan",
-					"excerpt": "Die vergadering het twee uur geduur en een besluit opgelewer: nog 'n vergadering.",
+					"title": "[PLACEHOLDER] Office team holds meeting to plan the next meeting",
+					"excerpt": "The meeting lasted two hours and produced one decision: another meeting.",
 					"featured_image": {
 						"$media": {
 							"url": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=800&fit=crop",
-							"alt": "Skootrekenaar en koffie op 'n houttafel",
-							"filename": "vergadering.jpg"
+							"alt": "Laptop and coffee on a wooden table",
+							"filename": "meeting.jpg"
 						}
 					},
 					"content": [
@@ -401,7 +401,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "JOHANNESBURG – 'n Span van twaalf het Dinsdag 'n vergadering gehou om die agenda vir Woensdag se vergadering te bespreek.",
+									"text": "JOHANNESBURG – A team of twelve met on Tuesday to discuss the agenda for Wednesday's meeting.",
 									"_key": "k12"
 								}
 							]
@@ -413,7 +413,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "\"Ons het baie bereik,\" het die spanleier gesê. \"Ons weet nou presies wie die notule gaan hou wanneer ons volgende keer oor die notule praat.\"",
+									"text": "\"We achieved a lot,\" the team leader said. \"We now know exactly who will take minutes the next time we discuss the minutes.\"",
 									"_key": "k14"
 								}
 							]
@@ -425,7 +425,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Die span sal Donderdag vergader om te bepaal of Woensdag se vergadering nodig was.",
+									"text": "The team will meet on Thursday to decide whether Wednesday's meeting was necessary.",
 									"_key": "k16"
 								}
 							]
@@ -434,25 +434,25 @@
 				},
 				"bylines": [
 					{
-						"byline": "byline-redaksie"
+						"byline": "byline-newsroom"
 					}
 				],
 				"taxonomies": {
 					"category": [
-						"sake"
+						"business"
 					],
 					"tag": [
-						"kantoorlewe"
+						"office-life"
 					]
 				}
 			},
 			{
 				"id": "post-3",
-				"slug": "span-wen-perskonferensie",
+				"slug": "team-wins-press-conference",
 				"status": "published",
 				"data": {
-					"title": "[VOORBEELD] Span verloor wedstryd, maar wen die perskonferensie met 'n groot telling",
-					"excerpt": "Die afrigter se verskonings het die opponente se aanvalspatrone heeltemal oorweldig.",
+					"title": "[PLACEHOLDER] Team loses match but wins the press conference by a wide margin",
+					"excerpt": "The coach's excuses completely overwhelmed the opposition's attacking patterns.",
 					"content": [
 						{
 							"_type": "block",
@@ -461,7 +461,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "BLOEMFONTEIN – Die tuisspan het Saterdag met 40 punte verloor, maar het na die wedstryd die perskonferensie oortuigend oorheers.",
+									"text": "BLOEMFONTEIN – The home side lost by 40 points on Saturday but dominated the post-match press conference.",
 									"_key": "k18"
 								}
 							]
@@ -473,7 +473,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Die afrigter het die wind, die gras, die skeidsregter en 'n verdagte duif as oorsake genoem.",
+									"text": "The coach blamed the wind, the grass, the referee and a suspicious pigeon.",
 									"_key": "k20"
 								}
 							]
@@ -485,7 +485,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Ontleders meen die span se verskoningspel is tans die beste in die land.",
+									"text": "Analysts say the team's excuse game is now the best in the country.",
 									"_key": "k22"
 								}
 							]
@@ -494,7 +494,7 @@
 				},
 				"bylines": [
 					{
-						"byline": "byline-redaksie"
+						"byline": "byline-newsroom"
 					}
 				],
 				"taxonomies": {
@@ -508,11 +508,11 @@
 			},
 			{
 				"id": "post-4",
-				"slug": "kragonderbreking-gesprekke",
+				"slug": "power-cut-conversations",
 				"status": "published",
 				"data": {
-					"title": "[VOORBEELD] Kragonderbreking lei tot skielike oplewing in gesinsgesprekke",
-					"excerpt": "Navorsers is verbaas om te vind dat gesinslede mekaar se name nog onthou.",
+					"title": "[PLACEHOLDER] Power cut leads to sudden surge in family conversations",
+					"excerpt": "Researchers are surprised to find that family members still remember each other's names.",
 					"content": [
 						{
 							"_type": "block",
@@ -521,7 +521,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "KAAPSTAD – 'n Vier uur lange kragonderbreking het Woensdagaand gelei tot die eerste gesinsgesprek in 'n Bellville-huishouding sedert 2019.",
+									"text": "CAPE TOWN – A four-hour power cut on Wednesday evening led to the first family conversation in a Bellville household since 2019.",
 									"_key": "k24"
 								}
 							]
@@ -533,7 +533,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "\"Ek het nie geweet my seun speel tjello nie,\" het 'n verbaasde vader gesê. Die seun speel nie tjello nie; hy het die vraag verkeerd gehoor.",
+									"text": "\"I didn't know my son plays the cello,\" a surprised father said. The son does not play the cello; he misheard the question.",
 									"_key": "k26"
 								}
 							]
@@ -545,7 +545,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Die krag is om 22:00 herstel, waarna die gesin na hul skerms teruggekeer het.",
+									"text": "Power was restored at 22:00, after which the family returned to their screens.",
 									"_key": "k28"
 								}
 							]
@@ -554,30 +554,30 @@
 				},
 				"bylines": [
 					{
-						"byline": "byline-redaksie"
+						"byline": "byline-newsroom"
 					}
 				],
 				"taxonomies": {
 					"category": [
-						"plaaslik"
+						"local"
 					],
 					"tag": [
-						"krag"
+						"electricity"
 					]
 				}
 			},
 			{
 				"id": "post-5",
-				"slug": "slaggate-erfenisterreine",
+				"slug": "potholes-heritage-sites",
 				"status": "published",
 				"data": {
-					"title": "[VOORBEELD] Munisipaliteit verklaar slaggate tot beskermde erfenisterreine",
-					"excerpt": "Inwoners word gevra om die historiese gate met respek te behandel en stadig te ry.",
+					"title": "[PLACEHOLDER] Municipality declares potholes protected heritage sites",
+					"excerpt": "Residents are asked to treat the historic holes with respect and drive slowly.",
 					"featured_image": {
 						"$media": {
 							"url": "https://images.unsplash.com/photo-1575026615908-666710ae5e47?w=1200&h=800&fit=crop",
-							"alt": "Gereedskap teen 'n werkswinkelmuur",
-							"filename": "slaggate.jpg"
+							"alt": "Hand tools on a workshop wall",
+							"filename": "potholes.jpg"
 						}
 					},
 					"content": [
@@ -588,7 +588,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "POTCHEFSTROOM – Die plaaslike munisipaliteit het aangekondig dat alle slaggate ouer as vyf jaar voortaan as erfenisterreine beskerm word.",
+									"text": "POTCHEFSTROOM – The local municipality has announced that all potholes older than five years will now be protected as heritage sites.",
 									"_key": "k30"
 								}
 							]
@@ -600,7 +600,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "\"Hierdie gate is deel van ons geskiedenis,\" het 'n raadslid gesê. \"Sommige van hulle is ouer as die raad self.\"",
+									"text": "\"These holes are part of our history,\" a councillor said. \"Some of them are older than the council itself.\"",
 									"_key": "k32"
 								}
 							]
@@ -612,7 +612,7 @@
 							"children": [
 								{
 									"_type": "span",
-									"text": "Toere na die grootste gate begin volgende maand. Besoekers word aangeraai om 'n bakkie te gebruik.",
+									"text": "Tours of the largest holes start next month. Visitors are advised to bring a bakkie.",
 									"_key": "k34"
 								}
 							]
@@ -621,15 +621,15 @@
 				},
 				"bylines": [
 					{
-						"byline": "byline-redaksie"
+						"byline": "byline-newsroom"
 					}
 				],
 				"taxonomies": {
 					"category": [
-						"plaaslik"
+						"local"
 					],
 					"tag": [
-						"munisipaliteit"
+						"municipality"
 					]
 				}
 			}
