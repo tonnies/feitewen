@@ -283,6 +283,15 @@ describe("requestedPublishTime", () => {
 		const start = "2026-12-01T08:00:00.000Z";
 		expect(requestedPublishTime({ ...base, publishDate: { start, hasTime: true } }, { publishedAt: start }, now)).toBeNull();
 	});
+	it("matches the written-back time after Notion rounds it to the minute", () => {
+		expect(
+			requestedPublishTime(
+				{ ...base, publishDate: { start: "2026-12-11T09:27:00.000+00:00", hasTime: true } },
+				{ publishedAt: "2026-12-11T09:27:41.512Z" },
+				now,
+			),
+		).toBeNull();
+	});
 	it("backdates to a past date", () => {
 		const r = requestedPublishTime({ ...base, publishDate: { start: "2026-12-01", hasTime: false } }, {}, now);
 		expect(r).toEqual({ at: new Date("2026-11-30T22:00:00.000Z"), future: false });

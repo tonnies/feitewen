@@ -127,7 +127,8 @@ export function requestedPublishTime(
 function sameInstant(a: string, b: string): boolean {
 	const ta = new Date(a).getTime();
 	const tb = new Date(b).getTime();
-	return !Number.isNaN(ta) && ta === tb;
+	// Notion stores times to the minute, so compare at that precision.
+	return !Number.isNaN(ta) && !Number.isNaN(tb) && Math.floor(ta / 60_000) === Math.floor(tb / 60_000);
 }
 
 function johannesburgDate(d: Date): string {
